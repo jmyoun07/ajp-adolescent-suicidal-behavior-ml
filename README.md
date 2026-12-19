@@ -98,4 +98,4 @@ KYRBS and YRBSS data are publicly accessible through their respective providers,
 
 ## License and citation
 
-The code is available under the MIT License (`LICENSE`). The license does not cover the KYRBS and YRBSS survey data. Citation details are in `CITATION.cff`.
+The code is available under the MIT License (`LICENSE`). The license does not cover the KYRBS and YRBSS survey data. Citation details are in `CITATION.cff`. Version 2.0.0 is archived at https://doi.org/10.5281/zenodo.25417218.

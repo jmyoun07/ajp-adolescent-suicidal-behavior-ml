@@ -3,6 +3,7 @@ message: If you use this code, please cite it as below.
 type: software
 title: "Analysis code for: Explainable staged machine learning for adolescent suicidal behavior using harmonized Korean and United States national health surveillance data"
 version: 2.0.0
+doi: 10.5281/zenodo.25417218
 date-released: 2026-12-19
 license: MIT
 repository-code: https://github.com/jmyoun07/ajp-adolescent-suicidal-behavior-ml
