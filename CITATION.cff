@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it as below.
+type: software
+title: "Analysis code for: Explainable staged machine learning for adolescent suicidal behavior using harmonized Korean and United States national health surveillance data"
+version: 2.0.0
+date-released: 2026-12-19
+license: MIT
+repository-code: https://github.com/jmyoun07/ajp-adolescent-suicidal-behavior-ml
+authors:
+  - family-names: Shim
+    given-names: Suyeon
+    affiliation: Daejeon University
+  - family-names: Youn
+    given-names: Bo-Young
+    affiliation: Daejeon University
