@@ -50,7 +50,7 @@ def boot(B):
     from joblib import Parallel,delayed
     d,w,m,s,XK,S,XY,sy,wy,cy,ck=data(); ca,te=s['calibration'],s['test']; Q=np.load(R/'results/predictor_set_scores.npz'); TH=pd.read_csv(R/'results/algorithm_thresholds.csv',dtype={'set':str}); TH=TH[TH.tuning=='own'].set_index(['stage','set','algorithm']).threshold
     G={(t,k,a):dict(np.load(C/f'{t}_{k}_{a}.npz')) for t in T for k in SETS for a in ALG}; SP={'40':joblib.load(R/'results/staged_primary.joblib'),'21':joblib.load(R.parent/'repo21/results/staged_primary.joblib')}; dif=0
-    for (t,k,a),g in G.items():    # same models as in Table S9; selected models as in Tables 2 and 3
+    for (t,k,a),g in G.items():    # same models as in Table S5; selected models as in Tables 2 and 3
         j=T.index(t); o=np.load(OC/f'{t}_{k}_{a}_own.npz'); x=max(np.abs(g['k'][S[te]>=j]-o['k']).max(),np.abs(g['y'][sy>=j]-o['y']).max()); dif=max(dif,x); 
         if x>1e-6: print('differs from algorithm_checks',t,k,a,x)
         if a==BM[k].model[t]: b=SP[k][t]; pr=lambda X:b['pipe'].predict_proba(X[b['sel']])[:,1]; g.update(cal=pr(XK.iloc[ca]),k=pr(XK.iloc[te]),y=pr(XY))

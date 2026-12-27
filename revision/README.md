@@ -62,9 +62,9 @@ Every YRBSS estimate in the revised manuscript uses response codes matched to KY
 
 The principal external validation in the revised manuscript uses the 21 predictor models (direct and derived mappings only). The 28 and 40 predictor external analyses are secondary. Files created before this change describe the 40 predictor analysis as primary.
 
-1. `python harmonization_checks.py <raw data folder> 1000` writes the results of Table S9 and Note S2.
+1. `python harmonization_checks.py <raw data folder> 1000` writes the results of Table S5 and Note S2.
 2. `python external_figures.py <raw data folder>` writes Figs. 2 to 4 with both predictor sets and replaces the figure section of `external_tables.py`.
-3. Table S22: in `repo21/`, run `comparators.py` (plan, attempt, multi) and `python evaluate.py <project folder> 1000 KYRBS` (also `YRBSS`). `setup_workspace.py` installs the 21 predictor list and `evaluate_21predictors.py` under these names. The fitted 21 predictor models must be present as `repo21/results/staged_primary.joblib`.
+3. Table S9 (hierarchy consistent adolescents, 21 predictors): in `repo21/`, run `comparators.py` (plan, attempt, multi) and `python evaluate.py <project folder> 1000 KYRBS` (also `YRBSS`). `setup_workspace.py` installs the 21 predictor list and `evaluate_21predictors.py` under these names. The fitted 21 predictor models must be present as `repo21/results/staged_primary.joblib`.
 
 ## Alcohol recoding
 
@@ -78,7 +78,7 @@ In `build_yrbss2023_selected_40predictor_reference.py` the skip code 9999 is ove
 
 ## Comparison between stages
 
-`python stage_checks.py <raw data folder> <40 or 21> <own, logistic_regression, or xgboost> 50` writes the inputs of Table S15 and Note S2. The selected models of `own` are the stored refitted models.
+`python stage_checks.py <raw data folder> <40 or 21> <own, logistic_regression, or xgboost> 50` writes the inputs of Table S8 and Note S2. The selected models of `own` are the stored refitted models.
 
 ## Single characteristics
 
@@ -86,25 +86,25 @@ In `build_yrbss2023_selected_40predictor_reference.py` the skip code 9999 is ove
 
 ## Excluded participants
 
-`python exclusion_checks.py 1000` writes the input of Table S5 and Note S2 and requires the files built by the earlier steps.
+`python exclusion_checks.py 1000` writes the input of Table S3 and Note S2 and requires the files built by the earlier steps.
 
 ## Predictor set and algorithm
 
-`python algorithm_checks.py <raw data folder> fit` and then `python algorithm_checks.py <raw data folder> boot 1000` write the input of Table S9. `refit_sets.py` must be run first. The analysis requires the files built by the earlier steps.
+`python algorithm_checks.py <raw data folder> fit` and then `python algorithm_checks.py <raw data folder> boot 1000` write the input of Table S5 and Note S2. `refit_sets.py` must be run first. The analysis requires the files built by the earlier steps.
 
 ## Class weights and hyperparameters
 
-`python class_balance_checks.py <raw data folder> 1000` and `python integrated_hyperparameters.py <results folder, 40 predictors> <results folder, 21 predictors>` write the input of Tables S7 and S8 and Note S2. `refit_sets.py` and `algorithm_checks.py` must be present and the first must be run before. The analysis requires the files built by the earlier steps.
+`python class_balance_checks.py <raw data folder> 1000` and `python integrated_hyperparameters.py <results folder, 40 predictors> <results folder, 21 predictors>` write the input of Table S4 and Note S2. `refit_sets.py` and `algorithm_checks.py` must be present and the first must be run before. The analysis requires the files built by the earlier steps.
 
 ## Threshold selection
 
-`python threshold_checks.py <raw data folder> 1000` writes the input of Table S13 and Note S2. `refit_sets.py` must be run first, and `class_balance_checks.py` must be present. The analysis requires the files built by the earlier steps.
+`python threshold_checks.py <raw data folder> 1000` writes the input of Note S2. `refit_sets.py` must be run first, and `class_balance_checks.py` must be present. The analysis requires the files built by the earlier steps.
 
 ## Stratified bootstrap
 
 `design.py` provides the stratified cluster bootstrap and is used by every analysis script. All confidence intervals in folders 08 to 21 that belong to the revised manuscript were recalculated; files listed as superseded above and the original interval files in `01_primary_results/` and `02_sensitivity_analyses/` keep the unstratified procedure.
 
-`python bootstrap_checks.py <raw data folder> 1000 10000` writes the input of Table S14 and Note S2. `refit_sets.py` must be run first.
+`python bootstrap_checks.py <raw data folder> 1000 10000` writes the input of Table S7 and Note S2. `refit_sets.py` must be run first.
 
 XGBoost fits depend on the number of threads. The stored result of `alcohol_checks.py` for the 40 predictor set requires `OMP_NUM_THREADS=4`.
 

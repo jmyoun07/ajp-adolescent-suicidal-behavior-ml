@@ -38,7 +38,7 @@ def stored():     # thresholds of the ten published models
     return {(x.transition[:2],k,x.model,'own'):float(x.calibration_threshold) for k,v in b.items() for x in v.itertuples() if (x.transition[:2],k,x.model,'own') in JOBS}
 def cell(job,B):
     t,k,a,h=job; j=T.index(t); F=np.load(C/'frame.npz'); z=np.load(C/f'{t}_{k}_{a}_{h}.npz'); o={}; TH=stored().get(job,float(z['th'])); n_=int(z['n']); PP={q:z[q] for q in 'ky'}
-    if job in stored():   # scores of the ten published models as used in Tables 3 and S24
+    if job in stored():   # scores of the ten published models as used in Tables 3 and S9
         Q=np.load(R/'results/predictor_set_scores.npz'); assert np.array_equal(Q['st'],F['sy']) and np.array_equal(Q['sk'],F['sk']); PP={'k':Q[f'{k}|{t}|KYRBS'],'y':Q[f'{k}|{t}|YRBSS matched']}
     for ds,q,seed in(('KYRBS','k',1),('YRBSS','y',2)):
         st,wt,cl=F['s'+q],F['w'+q],F['c'+q]; r=st>=j; e=(st[r]>j).astype(float)
